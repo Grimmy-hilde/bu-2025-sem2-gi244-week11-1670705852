@@ -8,7 +8,21 @@ public class SpawnManager : MonoBehaviour
 
     void Start()
     {
-        InvokeRepeating(nameof(RandomSpawn), 0, 5f);
+        StartCoroutine(SpanwRoutine());
+        //InvokeRepeating(nameof(RandomSpawn), 0, 5f);
+
+        //StartCoroutine(hello());
+        //StartCoroutine(goodbye());
+    }
+
+    IEnumerator SpanwRoutine()
+    {
+        yield return new WaitForSeconds(5);
+        while (true)
+        {
+            RandomSpawn();
+            yield return new WaitForSeconds(3);
+        }
     }
 
     void RandomSpawn()
@@ -16,6 +30,12 @@ public class SpawnManager : MonoBehaviour
         var index = Random.Range(0, spawnPoints.Length);
         var spawnPoint = spawnPoints[index];
         Instantiate(enemyPrefab, spawnPoint.position,Quaternion.identity);
+    }
+
+    IEnumerator goodbye()
+    {
+        yield return new WaitForSeconds(1);
+        Debug.Log("bye" + Time.frameCount + " " + Time.time);
     }
     IEnumerator hello()
     {
