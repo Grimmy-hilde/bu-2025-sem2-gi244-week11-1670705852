@@ -7,6 +7,7 @@ public class PlayerController : MonoBehaviour
     public float speed = 5f;
     public Transform focalPoint;
     private Rigidbody rb;
+    public Animator animator;
 
     private InputAction moveAction;
     private InputAction smashAction;
@@ -45,6 +46,7 @@ public class PlayerController : MonoBehaviour
                 var rb = collision.gameObject.GetComponent<Rigidbody>();
                 var dir = collision.transform.position - transform.position;
                 rb.AddForce(100 * Vector3.up, ForceMode.Impulse);
+                
             }
         }
     }
@@ -54,13 +56,14 @@ public class PlayerController : MonoBehaviour
         if (other.CompareTag("PowerUp"))
         {
             hasPowerUp = true;
+            animator.SetBool("IsPowerUp", true);
             Destroy(other.gameObject);
             if (countdownRoutine != null)
             {
                 StopCoroutine(countdownRoutine);
             }
             countdownRoutine = StartCoroutine(PowerUpCounteDown());
-        }
+        }      
     }
 
     private Coroutine countdownRoutine;
@@ -68,6 +71,7 @@ public class PlayerController : MonoBehaviour
     IEnumerator PowerUpCounteDown()
     {
         yield return new WaitForSeconds(10f);
+        animator.SetBool("IsPowerUp", false);
         hasPowerUp = false;
     }
 }
